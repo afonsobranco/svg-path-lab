@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback, memo } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Copy,
@@ -271,6 +272,21 @@ const extractD = (raw) => {
 };
 
 // ── PathCanvas ──────────────────────────────────────────────────────────────
+type ViewBox = { x: number; y: number; w: number; h: number };
+
+type PathCanvasProps = {
+  d: string;
+  color: string;
+  mode: string;
+  showAnchors: boolean;
+  showArrows: boolean;
+  animProg: number;
+  meta: ReturnType<typeof getPathMeta>;
+  dark: boolean;
+  vb: ViewBox | null;
+  onVbChange: Dispatch<SetStateAction<ViewBox | null>>;
+};
+
 const PathCanvas = memo(function PathCanvas({
   d,
   color,
@@ -282,7 +298,7 @@ const PathCanvas = memo(function PathCanvas({
   dark,
   vb,
   onVbChange,
-}) {
+}: PathCanvasProps) {
   const svgRef = useRef(null);
   const pathRef = useRef(null);
   const drag = useRef(null);

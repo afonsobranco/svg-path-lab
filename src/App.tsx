@@ -15,6 +15,7 @@ import {
   Github,
   FileDown,
   Link2,
+  LayoutGrid,
 } from 'lucide-react';
 
 const SAMPLE =
@@ -51,6 +52,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-
 .bar{display:flex;align-items:center;gap:5px;padding:8px 12px;background:var(--sf);border-top:1px solid var(--bd);flex-shrink:0;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:6px;border:1px solid var(--bd2);background:var(--sf2);color:var(--tx);font-size:11px;font-weight:500;cursor:pointer;transition:background .1s,border-color .1s,color .1s;white-space:nowrap;font-family:inherit;line-height:1.2}
 .btn:hover:not(:disabled){background:var(--bd2)}
+.hdr-r{display:flex;align-items:center;gap:6px}
+.btn.hub{min-height:36px;min-width:36px;justify-content:center;gap:6px;padding:0 10px;font-size:12px;text-decoration:none}
+.btn.hub:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (max-width:520px){.btn.hub{padding:0}.btn.hub span{display:none}}
 .btn:disabled{opacity:.35;cursor:default}
 .btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
 .btn.pri:hover:not(:disabled){background:var(--ach);border-color:var(--ach)}
@@ -738,13 +743,24 @@ export default function SVGPathLab() {
           SVG Path Lab
           <span className="badge">Pro</span>
         </div>
-        <button
-          className="btn ghost ico"
-          onClick={() => setDark((v) => !v)}
-          title="Toggle theme"
-        >
-          {dark ? <Sun size={13} /> : <Moon size={13} />}
-        </button>
+        <div className="hdr-r">
+          <a
+            className="btn ghost hub"
+            href="https://afonsobranco.github.io/"
+            aria-label="All tools"
+            title="All tools"
+          >
+            <LayoutGrid size={14} aria-hidden="true" />
+            <span>All tools</span>
+          </a>
+          <button
+            className="btn ghost ico"
+            onClick={() => setDark((v) => !v)}
+            title="Toggle theme"
+          >
+            {dark ? <Sun size={13} /> : <Moon size={13} />}
+          </button>
+        </div>
       </div>
 
       <div className="split">
